@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 Типы данных JS</title>
+    <link href="index.css" rel="stylesheet" />
+    <script src="test3.js" defer></script>
+    <link href="favicon (1).ico" rel="icon" />
+    <style>
+        ol {
+            font-weight: normal;
+        }
+
+        h3 {
+            color: rgb(202, 42, 181);
+        }
+    </style>
+    <script>
+        function openWindow() {
+            alert("Hello world!");
+        }
+    </script>
+</head>
+
+<body>
+    <a href="index.html">На главную</a>
+    <h2>3. Типы данных JS</h2>
+
+    <ol id="menu">
+        <li><a href="#1">Обзор типов данных</a></li>
+        <li><a href="#2">Оператор <span>typeof</span> и его нюансы</a></li>
+        <li><a href="#3"><span>Number</span> - числовой тип данных</a></li>
+        <li><a href="#4"><span>Infinity, NaN</span> и превращение числа в строку</a></li>
+        <li><a href="#5">Превращение строки в число</a></li>
+        <li><a href="#6">Неточность вычислений</a></li>
+        <li><a href="#7">Округление чисел</a></li>
+        <li><a href="#8">Минимальное, максимальное и случайное значения</a></li>
+        <li><a href="#9">String - строки</a></li>
+        <li><a href="#10">Углубление в строки</a></li>
+        <li><a href="#11"><span>BigInt</span> - большие целые числа</a></li>
+        <li><a href="#12"><span>Boolean</span> - булев тип данных</a></li>
+        <li><a href="#13"><span>Symbol</span> - символ</a></li>
+        <li><a href="#14"><span>null</span> и <span>undefined</span></a></li>
+        <li><a href="#15">Object - объекты</a></li>
+        <li><a href="#16">Autoboxing</a></li>
+
+    </ol>
+    <h3 id="1">3.1 Обзор типов данных</h3>
+    <p>В JS Существует 8 типов данных</p>
+    <ol>
+        <li>number - числа, просто числа </li>
+        <li>string - строки, просто строки</li>
+        <li>boolean - булевы 2 значения true, false</li>
+        <li>bigint - очень большие числа записываются так: 543634637657458468699679560n</li>
+        <li>symbol - символы, нужен для объектов JS и правильной их работы</li>
+        <li>undefined - не определено let num;</li>
+        <li>null - ничего let num = null; используем когда еще не знаем какое будет значение</li>
+        Все выше перечисленные типы immutable - неизменяемые, примитивные, т е 5 всегда 5 а не 6 или 7
+        <li>object - объекты, сложный тип со множеством различных значений, например описание человека </li>
+    </ol>
+
+    <a href="#menu">Назад</a><br>
+    <h3 id="2">3.2 Оператор <span>typeof</span> и его нюансы</h3>
+    <p>Позволят определить тип используемый данных</p>
+    <pre>const num = 1;
+console.log(typeof num); // "number"
+const not_num = "1";
+console.log(typeof not_num); // "string"
+</pre>
+    <p>Но есть и две исторически сложившихся исключений</p>
+    <pre>const type_null = null;
+console.log(typeof type_null); // "object" , а должно быть <span>"null"</span>
+const function = () {};
+console.log(typeof function); // "function", а должно быть <span>"object"</object></span>
+console.log(typeof -50n); // "bigint"
+console.log(typeof false); // "boolean"
+</pre>
+
+    <a href="#menu">Назад</a><br>
+    <h3 id="3">3.3 <span>Number</span> - числовой тип данных</h3>
+    <p>В JS нет разницы между целыми и дробными числами, все они относятся к типу <span>Number</span></p>
+    <p>Запись чисел:</p>
+    <pre>let million = 1000000;
+console.log(million); // 1000000
+million = 1_000_000;
+console.log(million); // 1000000
+million = 1e6;
+console.log(million); // 1000000
+let microSec = 1e-6;
+console.log(microSec); // 0.000001
+let mic = 1e-7;
+console.log(mic); // 1e-7</pre>
+    <p>Если знаков более 6, то JS записывает в сокращенном виде</p>
+    <p>Записи различных систем счисления:</p>
+    <pre>Шестнадцатеричная 0123456789ABCDEF:
+console.log(0xAB16); // 43798
+Двоичная:
+console.log(0b1111); // 15
+Восьмеричная:
+console.log(0o256); // 174
+Дробное число:
+console.log(9.5); // 9.5
+Запись отрицательных чисел
+console.log(-0); // -0</pre>
+    <p>Задание</p>
+    <pre>const num = 100;
+console.log(num);</pre>
+    <pre>&LT;head>
+    &LT;script>
+    function openWindow() {
+        alert("Hello world!");
+    }
+&LT;/script>
+&LT;/head>
+
+&LT;button type="button" onclick="openWindow()">Open window&LT;/button>
+</pre>
+    <button type="button" onclick="openWindow()">Open window</button><br>
+    <a href="#menu">Назад</a><br>
+    
+    <h3 id="4">3.4 <span>Infinity, NaN</span> и превращение числа в строку</h3>
+    <pre>console.log(1e1000); // infinity так как очень большое число</pre>
+    <p>В JS можно делить на 0. Результат будет Infinity что обозначает ничто</p>
+<pre>console.log(50 / 0); // infinity
+console.log(-50 / 0); // -infinity</pre>  
+<p>Это делается из-за того чтобы не лег скрипт если где-то встретится ошибка /0</p>  
+<p>Проверка на то, что результат является числовым типом данных</p>
+<pre>const num1 = 50 / 2;
+console.log(Number.isFinite(num1)); // true
+const num2 = 50 / 0;
+console.log(Number.isFinite(num2)); // false</pre>
+<p>NaN - не число</p>
+<pre>const num3 = (10 / "hello"); 
+console.log(num3); // NaN
+но
+console.log(typeof(NaN)); // number
+и
+console.log(NaN == NaN); // false</pre>
+<p>Проверка на не число</p>
+<pre>console.log(Number.isNaN(num3)); // true</pre>
+<p>Перевод чисел в строки и обратно, способы и перевод в разные системы счисления</p>
+<pre>const num4 = 52;
+console.log(num4);
+console.log(num4.toString()); // 52 но уже строка
+console.log(num4.toString(2)); // 110100 
+console.log(num4.toString(8)); // 64
+console.log(num4.toString(16)); // 34
+console.log(num4.toString(10)); // 52 по умолчанию</pre>
+<p>Если к числу прибавить пустую строку, то получим строку</p>
+<pre>console.log(num4 + ""); // 52 но уже строка</pre>
+<p>Перевод непосредственно числа в строку</p>
+<pre>console.log(52..toString()); // 52
+console.log(52.5.toString()); // 52.5</pre>
+<a href="#menu">Назад</a><br>
+<h3 id="5">3.5 Превращение строки в число</h3>
+<p>Есть 4 способа преобразования строки в число</p>
+<ol>
+    <li><pre>let str = "52.86";
+console.log(str); // "52.86"
+console.log(+str); // 52.86
+str = "  52.67  ";
+console.log(+str); // 52.67
+str = " 54. 8 ";
+console.log(+str); // Nan
+str = " 0xFF43";
+console.log(+str); // 65347
+str = " 0b1111 ";
+console.log(+str); // 15
+str = " 0o34"; 
+console.log(+str); // 28</pre></li>
+<li><pre>let str = "52.86";
+console.log(Number(str)); // 52.86
+str = "-52.86";
+console.log(Number(str)); // -52.86</pre></li>
+<li><pre>str = "  23.8v56";
+console.log(Number.parseInt(str)); // 23
+Дробная часть откидывается
+Строка должна начинаться с пробела или числа и будет 
+обрабатываться до следующего пробела или 
+не цифрового символа, второй аргумент система счисления
+str = "-892.123124";
+let num5 = Number.parseInt(str);
+console.log(num5); // -892
+let n = Number.parseInt("10 или 20", 10); 
+console.log(n); // 10
+n = Number.parseInt("10 или 20", 16); 
+console.log(n); // 16
+n = Number.parseInt("10 или 20", 8); 
+console.log(n); // 8
+n = Number.parseInt("10 или 20", 2); 
+console.log(n); // 2</pre></li>
+<li><pre>str = "  23.8v56";
+console.log(Number.parseFloat(str)); // 23.8
+str = "-892.123124";
+console.log(Number.parseFloat(str)); // -892.123124</pre></li>
+</ol>
+
+<pre>let a = "1";
+let b = 1;
+a + b // 11
+b + a // 2</pre>
+<a href="#menu">Назад</a><br>
+<h3 id="6">3.6 Неточность вычислений</h3>
+<p>Ниже приведены граничные положительные и отрицательные числа которые еще будут вычисляется правильно, если число меньше или больше вычисления будут выполнятся с ошибкой</p>
+<pre>console.log(2**53 - 1); // 9007199254740991
+console.log(Number.MIN_SAFE_INTEGER) // -9007199254740991
+console.log(2**53 - 1); // 9007199254740991
+console.log(2**53); // 9007199254740992
+console.log(2**53 + 1); // 9007199254740992
+console.log(2**53 + 2); // 9007199254740994</pre>
+<p>Максимальное и минимальное значения</p>
+<pre>console.log(Number.MAX_SAFE_INTEGER); // 9007199254740991
+console.log(Number.MAX_VALUE); // 1.7976931348623157e+308
+console.log(Number.MIN_VALUE); // 5e-324</pre>
+<p>Дробные числа так же вычисляются не точно, по аналогии 10/3 = 3.33333...
+    0.1 + 0.2 != 0.3 Для повышения точности результат надо округлять до необходимой  длины знаков 
+</p>
+<pre>console.log(0.1 + 0.2) // 0.30000000000000004</pre>
+<a href="#menu">Назад</a><br>
+<h3 id="7">3.7 Округление чисел</h3>
+<p>Для округления чисел есть насколько методов и функция. Рассмотрим на примере одного числа
+    Math.round
+</p>
+<pre>let num6 = 23.2456;
+let num7 = 23.8143;
+console.log(Math.round(num6)); // 23
+console.log(Math.round(num7)); // 24</pre>
+<p><span>Math.round</span> - это округление по математическим правилам до 5 округление в меньшую сторону. Есть методы округления  вниз и вверх. <span>Math.floor() Math.ceil()</span></p>
+<pre>console.log(Math.floor(num6)); // 23
+console.log(Math.floor(num7)); // 23
+
+console.log(Math.ceil(num6)); // 24
+console.log(Math.ceil(num7)); // 24</pre>
+<p><span>Math.trunc</span> просто откидывает дробную часть аналогично как и Number.parceInt(), но в последнюю как правило передают строки. С положительными цифрами результат такой же как и у Math.floor, но разница будет с отрицательными значениями</p>
+<pre>console.log(Math.floor(num7)); // 23
+console.log(Math.trunc(num7)); // 23
+console.log(Math.floor(-num7)); // -24
+console.log(Math.trunc(-num7)); // -23</pre>
+<p>Округление до 2 знаков. Умножаем на 100 округляем выбранным методом и делим на 100</p>
+<pre>console.log(Math.round(num6 * 100) / 100); // 23.25
+console.log(Math.round(num7 * 100) / 100); // 23.81</pre>
+<p><span>.toFixed(2)</span>.И еще есть функция она округляет математически, но возвращает строку</p>
+<pre>console.log(num6.toFixed(3)); // 23.246
+console.log(num7.toFixed(2)); // 23.81</pre>
+
+<a href="#menu">Назад</a><br>
+<h3 id="8">3.8 Минимальное, максимальное и случайное значения</h3>
+<p>Используются методы <span>Math.min(), Math.max(), Math.random()</span></p>
+<pre>console.log(Math.min(4, 5, -6, 0)); // -6
+console.log(Math.max(4, 5, -6, 0));  // 5</pre>
+<p>Псевдослучайное число будет от 0 до 1, не включительно</p>
+<pre>console.log(Math.random()); // 0.9462529561307147</pre>
+<p>Для получения случайного целого числа от 0 до 9 включительно</p>
+<pre>console.log(Math.trunc(Math.random()*10)); // 0 ... 9</pre>
+<p>Для получения случайного целого числа из диапазона</p>
+<pre>const min =-50;
+const max = 50;
+console.log(Math.floor(Math.random()*(max - min) + min)); // от - 50 до 50
+console.log(Math.floor(Math.random()*(max - min + 1) + min)); // то -50 до 50 включительно</pre>
+<h4>Случайное число</h4>
+<p>У вас есть две переменные в коде (уже созданы за вас), min и max, минимальное и максимальное целые числа соответственно.</p><p>Необходимо создать переменную random и положить в нее случайное целое число, которое будет находиться в диапазоне этих чисел, от min до max, где max включен не будет, то есть диапазон чисел выглядит так: [min, max].</p>
+<h5>Примечание</h5>
+<ul>
+    <li>Переменные min и max уже созданы для вас, вам их создавать не нужно.</li>
+    <li>Выводить в консоль ничего не нужно.</li>
+</ul>
+<pre>{"min": 1, "max": 6}
+let random = Math.floor(Math.random()*(max - min) + min);</pre>
+
+<a href="#menu">Назад</a><br>
+<h3 id="9">3.9 String - строки</h3>
+<p>В JS используется кодировка UTF-16. Есть 3 способа записи строк и все они дадут одинаковый результат, при выводе на экран</p>
+<pre>console.log("Здравствуй друг."); // Здравствуй друг.
+console.log("Здравствуй друг."); // Здравствуй друг.
+console.log(`Здравствуй друг.`); // Здравствуй друг.</pre>
+<p>Третий способ более удобный если в строку нужно вставить какие нибудь данные или передать на экран строку так, как она была введена</p>
+<pre>const BYN = 25; // Беларусский рубль
+console.log("Трачу на еду " + BYN + " рублей в день."); // Трачу на еду 25 рублей в день.
+console.log(`Трачу на еду ${BYN} рублей в день.`); // Трачу на еду 25 рублей в день.
+console.log(`Строка с
+переносами.`);
+console.log("Строка с\nпереносами.");</pre>
+<p>Ниже показано, как можно передать слова в одинарный или двойных кавычек</p>
+<pre>console.log("Её звали 'Никита'."); // Её звали 'Никита'.
+console.log('Её звали "Никита".'); // Её звали "Никита".
+console.log('\tЕё звали "Никита".'); //	    Её звали "Никита".
+console.log("Её звали /"Никита/".'); // Её звали "Никита".</pre>
+<p>Последнюю строку pretier преобразует ко второму виду.</p>
+<pre>const completedTasks = 4;
+const pendingTasks = 3;
+console.log(
+  `Всего задач ${
+    completedTasks + pendingTasks
+  }, завершенных ${completedTasks}, незаконченных ${pendingTasks}.`
+);</pre>
+
+<a href="#menu">Назад</a><br>
+<h3 id="10">3.10 Углубление в строки</h3>
+<p>Преобразование числа в строку можно выполнить с помощью метода <span>.toString</span></p>
+<pre>const num = 25.25 // Number
+console.log(num.toString());</pre>
+<p>Если нам неизвестен тип переданных данных, то используем функцию <span>String</span></p>
+<pre>console.log(String(num)); // С помощью функции в строку
+console.log(Number(num)); // Опять число</pre>
+<p>Как получить длину строки?</p>
+<pre>const stroka = "Привет дружок, как дела?";
+console.log(stroka.length); // Длина строки 24</pre>
+<p>Есть несколько способов для извлечения символа из строки с помощью индексов и метода <span>.at()</span>, <span>.charAt()</span></p>
+<pre>console.log(stroka[0]); // П
+console.log(stroka.at(1)); // p
+console.log(stroka.charAt(2)); // и</pre>
+<p>Если задать индекс превышающий длину строки, то получим значение undefined</p>
+<p>Последний символ строки можно получить с помощью метода <span>.at()</span>, <span>.charAt()</span>, а также через длину строки</p>
+<pre>console.log(stroka.at(50)); // undefined
+console.log(stroka.at(-1)); // ?
+console.log(stroka[stroka.length - 1]); // ?</pre>
+<p>Строки относятся к неизменяемым типам, поэтому попытка изменить символ по индексу вызовет ошибку. Чтобы изменить строку нужно переприсвоить новое значение. В то же время работают правила конкатенации строки и их можно складывать, объединять.</p>
+<pre>// stroka[0] = 1; вызовет ошибку
+console.log(stroka + "??"); // Привет дружок, как дела???</pre>
+<p>Есть множество методов строк, для их использования требуется справочник. Рассмотрим пару из них. Перевод к нижнему регистру <span>.toLocaleLowerCase()</span> и к верхнему регистру <span>.toLocaleUpperCase()</span></p>
+<pre>console.log(stroka.toLocaleLowerCase()); // привет дружок, как дела?
+console.log(stroka.toLocaleUpperCase()); // ПРИВЕТ ДРУЖОК, КАК ДЕЛА?</pre>
+<pre>console.log(stroka.toLowerCase()); // привет дружок, как дела?
+    console.log(stroka.toUpperCase()); // ПРИВЕТ ДРУЖОК, КАК ДЕЛА?</pre>
+<p>Удаление пробелов <span>.trum()</span> и повторении строки <span>.repeat(n)</span> n - число повторений.</p>
+<pre>stroka ="  ha ";
+console.log(stroka.trim().repeat(3)); // hahaha</pre>
+<pre>// Очистить строку от пробелов и вывести ее длину
+stroka = "  Привет, мой друг. ";
+console.log(stroka.trim().length); // 17</pre>
+
+<a href="#menu">Назад</a><br>
+<h3 id="11">3.11 <span>BigInt</span> - большие целые числа</h3>
+<p><span>BigInt</span> - используется для хранения очень больших чисел. Меньше или больше, приведенных ниже</p>
+<pre>console.log(Number.MAX_SAFE_INTEGER); // 9007199254740991
+console.log(Number.MIN_SAFE_INTEGER); // -9007199254740991</pre>
+<p>С этими цифрами можно производить любые математические операции. И эти цифры должны оканчиваться знаком n</p>
+<pre>const num9 = 12345678990987654321n;
+console.log(num9); // 12345678990987654321n
+console.log(num9 * 345678n); // 4267629622246630370374638n</pre>
+<p>Числа <span>BigInt</span> не могут совершать операции с обыкновенными числами. JS не изменяет их тип автоматически в отличии от обычных цифр и строк. Если:</p>
+<pre>console.log(50 + "50"); // 5050</pre>
+<p>то</p>
+<pre>console.log(num9 * 50); // TypeError: Cannot mix BigInt and other types, 
+use explicit conversions</pre>
+<p>Чтобы произвести математические операции с разными типами, их надо преобразовать в один тип. Или <span>BigInt</span>, или <span>Number</span>.</p>
+<pre>console.log(Number(num9) * 50); // 617283949549382800000
+console.log(num9 * BigInt(50)); // 617283949549382716050n</pre>
+<p>Если делить очень большие числа остаток отбрасывается</p>
+<pre>console.log(15n / 4n); // 3n</pre>
+<a href="#menu">Назад</a><br>
+<h3 id="12">3.12 <span>Boolean</span> - булев тип данных</h3>
+<p><span>Boolean</span> - булев тип данных используется для сравнения значений. Имеет два значения true (истина) и false (ложь)</p>
+<pre>const greaterThen = 5 > 3;
+console.log(greaterThen); // true</pre>
+<p>Для перевода какого либо значения в тип Boolean воспользуемся одноименной функцией.</p>
+<pre>console.log(10, Boolean(10)); // 10 true
+console.log(0, Boolean(0)); // 0 false</pre>
+<p>Любое число отличное от нуля будет true, также любая не пустая строка, тоже будет истина</p>
+<pre>console.log(55n, Boolean(55n)); // 55n true
+console.log("false", Boolean("false")); // false true</pre>
+<p>Следующие значения будут false</p>
+<pre>console.log("", Boolean("")); //  false
+console.log(NaN, Boolean(NaN)); //Nan false
+console.log(null, Boolean(null)); //null  false
+console.log(undefined, Boolean(undefined)); //undefined false
+console.log(Boolean(11 < 8)); // false</pre>
+
+<a href="#menu">Назад</a><br>
+<h3 id="13">3.13 <span>Symbol</span> - символ</h3>
+<p><span>Symbol</span> - используется для создания уникальных значений, идентификаторов объектов и т д.</p>
+<pre>const sym1 = Symbol("hello");
+console.log(sym1); // Symbol(hello)</pre>
+<p>hello  - здесь только описание. Если создать еще один символ с таким же описанием, то они не будут равны, как каждый символ уникальный, т е:</p>
+<pre>const sym2 = Symbol("hello");
+console.log(sym2); // Symbol(hello)</pre>
+<p>Но:</p>
+<pre>console.log(sym1 == sym2); // false
+console.log(sym1 === sym2); // false</pre>
+<p>Символы используются с объектами и будут рассмотрены позже</p>
+
+<a href="#menu">Назад</a><br>
+<h3 id="14">3.14 <span>null</span> и <span>undefined</span></h3>
+<p>Если создать переменную, но не присвоить ей значение и попытаться вывести в консоль, то получим Undefined (в переводе с английского «неопределённый») — это специальный тип данных в JS, который обозначает, что переменной ещё не было присвоено никакого значения. Оно указывает на отсутствие информации о типе или значении элемента</p>
+<pre>let a1;
+console.log(a1); // undefined</pre>
+<p>Если мы попытаемся вместо переменной let не присвоить значение константе const, то получим ошибку, константа не может быть без значений</p>
+<pre>const a2;
+console.log(a2); // SyntaxError: Missing initializer in const declaration</pre>
+<pre>let a3 = null;
+console.log(a3); // null</pre>
+<p>По смыслу undefined похож на null, но undefined возникает естественным образом из-за отсутствия присвоенного значения, а null — это намеренное, явное указание отсутствия значения или объекта, устанавливаемое программистом которое в последствии может быть присвоено и ноль 0 - это число, которое указывает на то что что-то уже было, но закончилось :).</p>
+
+<a href="#menu">Назад</a><br>
+<h3 id="15">3.15 Object - объекты</h3>
+<p>Object - составной тип данных, может включать в себя разные типы данных. Хорошо видно на примере описания, к примеру, человека.</p>
+<pre>const user = {
+  userName: "Vadim",
+  job: "engeneer",
+  age: 59,
+  learn: "Python, JS",
+};
+
+console.log(user); // { userName: 'Vadim', job: 'engeneer', age: 59, learn: 'Python, JS' }</pre>
+<p>Объект может включать в себя другой объект.</p>
+
+<a href="#menu">Назад</a><br>
+<h3 id="16">3.16 Autoboxing</h3>
+<p>Над примитивными значениями мы можем выполнять определенные действия. Например, присвоить константе числовое значение и спомощью метода <span>toFixed(1)</span> округлить его до десятичного знака, получив при этом в результате строку.</p>
+<pre>const num10 = 23.487;
+console.log(num10.toFixed(1)); // 23.5</pre>
+<p>Можем передать в метод <span>trim()</span> строку, которая содержит пробелы и очистить ее.</p>
+<pre>console.log("  abracadabra  ".trim()); // abracadabra</pre>
+<p>У примитивных значений нет методов, а мы к ним их применяем. Дело в том, что когда мы применям методы к примитивным значениям, они автоматически оборациваются объектами и этот процесс называется <span>Autuboxing</span>. Теперь к ним можно применять медоты. Обертки можно применить для Number, String, Boolean, Symbol и нельзя к null, Undefined</p>
+<p>Какие можно использовать методы? Их много, можно узнать по поисковому запросу</p>
+<pre>mdn Number
+mdn String</pre>
+<p>Для <span>null</span> и <span>undrfined</span> методы отсутствуют. Потытка их применить приведет к ошибке.</p>
+<pre>let data1 = null;
+console.log(data1.trim()); // TypeError: Cannot read properties of null (reading 'trim')
+
+let data2;
+console.log(data2.trim()); // TypeError: Cannot read properties of undefined (reading 'trim')</pre>
+
+    <a href="#menu">Назад</a><br>
+    <a href="index.html">На главную</a>
+</body>
+
+</html>
